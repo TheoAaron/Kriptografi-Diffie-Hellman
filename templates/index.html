@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Lab — Diffie-Hellman & ElGamal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">CRYPTO LAB / CLASSIC MATH</p>
+        <h1>Key exchange & public-key encryption</h1>
+        <p class="lede">Meja kerja kecil untuk melihat Diffie-Hellman dan ElGamal, satu langkah pada satu waktu.</p>
+      </div>
+      <div class="parameter-note">
+        <span>Default</span>
+        <strong>p = {{ default_prime }}, g = {{ default_generator }}</strong>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <div class="forms">
+        <form class="card operation-form" data-operation="dh">
+          <div class="card-heading">
+            <div><span class="number">01</span><h2>Diffie-Hellman</h2></div>
+            <p>Bangun shared secret antara Alice dan Bob.</p>
+          </div>
+          <div class="grid two">
+            <label>Bilangan prima p<input name="prime" type="number" placeholder="{{ default_prime }}"></label>
+            <label>Generator g<input name="generator" type="number" placeholder="{{ default_generator }}"></label>
+            <label>Private Alice (a)<input name="alice_private" type="number" placeholder="Auto"></label>
+            <label>Private Bob (b)<input name="bob_private" type="number" placeholder="Auto"></label>
+          </div>
+          <p class="hint">Kosongkan parameter yang ingin dipilih otomatis.</p>
+          <button type="submit">Jalankan pertukaran <span>→</span></button>
+        </form>
+
+        <form class="card operation-form" data-operation="elgamal">
+          <div class="card-heading">
+            <div><span class="number">02</span><h2>ElGamal</h2></div>
+            <p>Enkripsi pesan integer dan buka kembali dengan private key.</p>
+          </div>
+          <div class="grid two">
+            <label>Bilangan prima p<input name="prime" type="number" placeholder="{{ default_prime }}"></label>
+            <label>Generator g<input name="generator" type="number" placeholder="{{ default_generator }}"></label>
+            <label>Plaintext m<input name="message" type="number" value="123" required></label>
+            <label>Private key x<input name="private_key" type="number" placeholder="Auto"></label>
+            <label class="wide">Ephemeral key k <input name="ephemeral_key" type="number" placeholder="Auto"></label>
+          </div>
+          <p class="hint">Pesan harus berupa angka 0 sampai p − 1. Nilai kosong memakai random aman bawaan OS.</p>
+          <button type="submit">Enkripsi & dekripsi <span>→</span></button>
+        </form>
+      </div>
+
+      <aside class="card trace-card">
+        <div class="trace-header">
+          <div><p class="eyebrow">LIVE TRACE</p><h2 id="trace-title">Belum ada proses</h2></div>
+          <button id="clear-trace" class="quiet" type="button">Bersihkan</button>
+        </div>
+        <div id="summary" class="summary empty">Jalankan salah satu eksperimen untuk melihat hasilnya.</div>
+        <ol id="trace" class="trace-list"></ol>
+      </aside>
+    </section>
+    <footer>Parameter kecil ini untuk pembelajaran dan verifikasi manual, bukan untuk melindungi data produksi.</footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
